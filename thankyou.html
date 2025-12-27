@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thank You</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,0.9);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:380px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    animation:fadeIn 1.5s ease;
+    z-index:1;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    color:#e91e63;
+    margin-bottom:15px;
+    text-shadow:0 0 15px #f48fb1;
+}
+
+p{
+    color:#555;
+    font-size:16px;
+    line-height:1.5;
+}
+
+.note{
+    margin-top:15px;
+    font-size:14px;
+    color:#777;
+}
+
+/* Heart animation */
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:floatUp 1.8s ease forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translate(-50%, -50%) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translate(-50%, -120%) scale(1.8);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Thank You 💕</h1>
+    <p>
+        Thank you Shrushti...Mala ghari bolva sathi....
+	khup chan aahe ankhi always the best.... 🌷
+    </p>
+    
+</div>
+
+<script>
+document.addEventListener("click", function(e){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1800);
+});
+</script>
+
+</body>
+</html>
